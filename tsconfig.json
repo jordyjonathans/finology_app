@@ -1,0 +1,34 @@
+{
+  "compilerOptions": {
+    "target": "ESNext", // gunakan fitur modern
+    "useDefineForClassFields": true,
+    "lib": ["DOM", "DOM.Iterable", "ESNext"], // dukungan browser API
+    "module": "ESNext", // ikuti rekomendasi Vite
+    "moduleResolution": "bundler", // optimalkan resolusi tipe/package exports untuk Vite
+    "allowImportingTsExtensions": true, // izinkan import *.ts langsung (opsional)
+    "resolveJsonModule": true, // biar bisa import file .json
+    "isolatedModules": true, // tiap file dianggap modul terpisah
+    "esModuleInterop": true, // biar bisa import default dari CJS
+    "allowSyntheticDefaultImports": true, // izinkan import default walau tidak ada
+    "strict": true, // aktifkan strict mode TS
+    "forceConsistentCasingInFileNames": true, // cegah perbedaan huruf besar-kecil
+    "noEmit": true, // tidak output JS, Vite yang handle
+    "jsx": "react-jsx", // JSX transform modern (React 17+)
+    "types": ["vite/client", "react", "react-dom"], // tambah react typings eksplisit
+    "skipLibCheck": true, // lewati pengecekan tipe di node_modules
+    "baseUrl": "./src",
+    "paths": {
+      "@compopnents/*": ["/compopnents/*"],
+      "@assets/*": ["assets/*"],
+      "@config/*": ["config/*"],
+      "@pages/*": ["pages/*"],
+      "@route/*": ["route/*"],
+      "@services/*": ["services/*"],
+      "@redux/*": ["redux/*"],
+      "@redux/slices": ["redux/slices/*"],
+      "@utils/*": ["utils/*"]
+    }
+  },
+  "include": ["src"], // folder source utama
+  "references": [{ "path": "./tsconfig.node.json" }]
+}
